@@ -8,6 +8,7 @@ site = Path(sys.argv[1])
 release = json.loads((site / "release.json").read_text(encoding="utf-8"))
 template = Template(Path("index.template.html").read_text(encoding="utf-8"))
 page = template.substitute(
+    app_name=escape(release.get('appName', '游归')),
     version=escape(release["versionName"]),
     size=f'{release["sizeBytes"] / 1_000_000:.1f}',
     sha=escape(release["sha256"]),
